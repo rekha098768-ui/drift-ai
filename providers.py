@@ -1,6 +1,6 @@
 import json
 import httpx
-from .config import settings
+from config import settings
 
 SYSTEM_PROMPT = """You are DRIFT AI, an honest, helpful assistant.
 Be clear about uncertainty. Do not claim to have browsed the web, opened files,
