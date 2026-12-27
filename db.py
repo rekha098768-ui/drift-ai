@@ -1,7 +1,7 @@
 import sqlite3
 from contextlib import closing
 from pathlib import Path
-from .config import settings
+from config import settings
 
 def connect():
     path = Path(settings.database_path)
