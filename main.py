@@ -8,9 +8,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from .config import settings
-from . import db
-from .providers import stream_provider
+from config import settings
+import db
+from providers import stream_provider
 
 app = FastAPI(title="DRIFT AI API", version="0.3.0")
 app.add_middleware(
