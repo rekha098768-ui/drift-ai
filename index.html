@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1a"><meta name="description" content="DRIFT AI — Think beyond limits.">
+<link rel="manifest" href="manifest.webmanifest"><title>DRIFT AI</title>
+<style>
+:root{--bg:#090d1a;--panel:#111a2d;--line:#283956;--text:#edf3ff;--muted:#9aabc7;--blue:#79b4ff;--violet:#a18aff;--green:#70dfbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#1a2e58,transparent 45%),var(--bg);color:var(--text);font:15px system-ui,sans-serif;min-height:100vh}
+.app{max-width:1120px;margin:auto;min-height:100vh;display:grid;grid-template-columns:240px 1fr;gap:16px;padding:16px}
+.sidebar,.main{border:1px solid var(--line);background:rgba(17,26,45,.9);border-radius:20px;backdrop-filter:blur(12px)}
+.sidebar{padding:20px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#07101f;font-weight:900;font-size:21px}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+button{font:inherit;cursor:pointer}.new{background:#1b2942;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:12px;text-align:left}.section{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.convlist{display:flex;flex-direction:column;gap:5px}.conv{border:0;background:transparent;color:#c5d3eb;text-align:left;padding:9px;border-radius:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conv:hover{background:#1b2942}.foot{margin-top:auto;color:var(--muted);font-size:11px}.green{color:var(--green)}
+.main{display:flex;flex-direction:column;min-height:calc(100vh - 32px);overflow:hidden}.top{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.top small{color:var(--muted)}.mode{font-size:11px;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--green)}
+.content{width:min(820px,100%);margin:auto;padding:26px 22px;display:flex;flex-direction:column;flex:1}.hero{text-align:center;margin:auto auto 24px}.orb{width:72px;height:72px;margin:0 auto 16px;border-radius:24px;background:linear-gradient(145deg,var(--blue),var(--violet));display:grid;place-items:center;color:#07101f;font-size:32px;font-weight:900;box-shadow:0 10px 42px #6c85ff44}.hero h1{font-size:clamp(30px,5vw,45px);margin:0 0 8px;letter-spacing:-1.5px}.grad{background:linear-gradient(90deg,var(--blue),#c4aaff);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0 auto 20px;width:100%}.quick button{background:#151f35;color:var(--text);border:1px solid var(--line);padding:12px;text-align:left;border-radius:12px}.quick b{display:block;font-size:13px}.quick span{color:var(--muted);font-size:11px}
+.messages{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}.bubble{max-width:90%;padding:13px 15px;border:1px solid var(--line);border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:#1b3153;border-color:#34517d}.bubble.assistant{align-self:flex-start;background:#141f34}.composer{border:1px solid #3b5073;background:#0e1729;border-radius:17px;padding:10px}.composer textarea{width:100%;resize:vertical;min-height:58px;max-height:180px;background:transparent;border:0;outline:0;color:var(--text);padding:8px;font:inherit}.bottom{display:flex;justify-content:space-between;align-items:center;padding:4px}.hint{font-size:10px;color:var(--muted)}.send{background:linear-gradient(120deg,var(--blue),var(--violet));border:0;color:#07101f;font-weight:700;border-radius:10px;padding:9px 17px}.send:disabled{opacity:.5}.notice{text-align:center;color:#7385a2;font-size:10px;margin:9px 0 0}
+@media(max-width:720px){.app{display:block;padding:7px}.sidebar{display:none}.main{min-height:calc(100dvh - 14px)}.content{padding:22px 13px}.top{padding:13px 15px}.hero{margin:45px auto 23px}.quick{grid-template-columns:1fr}.bubble{max-width:96%}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">D</div><div><b>DRIFT AI</b><small>THINK BEYOND LIMITS</small></div></div>
+<button class="new" id="newChat">＋ &nbsp; New conversation</button>
+<div class="section">Recent conversations</div><div class="convlist" id="convlist"></div>
+<div class="foot"><span class="green">●</span> DRIFT AI v0.3<br>Local-first development build<br>History is stored on your backend.</div></aside>
+<main class="main"><header class="top"><div><b>Assistant</b><br><small>Your independent AI workspace</small></div><div class="mode" id="mode">CONNECTING…</div></header>
+<section class="content"><div class="hero" id="hero"><div class="orb">D</div><h1>Meet <span class="grad">DRIFT AI</span></h1><p>What would you like to explore today?</p></div>
+<div class="quick" id="quick">
+<button data-prompt="Explain a difficult science topic in simple steps, with an example."><b>✧ Learn something</b><span>Make complex topics understandable</span></button>
+<button data-prompt="Help me create a realistic weekly study plan."><b>◷ Plan my week</b><span>Turn goals into manageable steps</span></button>
+<button data-prompt="Give me a rigorous framework for researching a new idea."><b>⌕ Research an idea</b><span>Explore questions systematically</span></button>
+<button data-prompt="Help me design a small software project and explain the architecture."><b>⌘ Build with code</b><span>Plan and debug software</span></button>
+</div><div class="messages" id="messages" aria-live="polite"></div>
+<div class="composer"><textarea id="prompt" placeholder="Message DRIFT AI…" rows="2"></textarea><div class="bottom"><span class="hint">Enter to send · Shift + Enter for a new line</span><button class="send" id="send">Send ↗</button></div></div>
+<p class="notice">AI answers can be wrong. Verify important information. Demo mode is clearly labelled.</p>
+</section></main></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>
